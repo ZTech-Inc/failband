@@ -1,0 +1,786 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Failband Design System: globals.css
+   Phase 3.7: filled from DESIGN.md + .impeccable/design.json
+   ============================================================ */
+
+/* ---- Motion tokens (from motion-plan.md section 0) ---- */
+:root {
+  /* Easings: ease-out exponential family only */
+  --ease-relay:  cubic-bezier(0.2, 0, 0, 1);
+  --ease-needle: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-rise:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rule:   cubic-bezier(0.2, 0, 0, 1);
+
+  /* Durations */
+  --dur-instant:    90ms;
+  --dur-flip-fast:  120ms;
+  --dur-flip:       200ms;
+  --dur-flip-slow:  260ms;
+  --dur-rise:       420ms;
+  --dur-settle:     520ms;
+  --dur-load-step:  300ms;
+  --dur-load-total: 600ms;
+
+  /* Stagger */
+  --stagger-relay: 60ms;
+
+  /* Motion distances (transform-only) */
+  --rise-y:   16px;
+  --settle-y:  8px;
+}
+
+/* Global reduced-motion backstop */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Tailwind v4 @theme: expose design tokens as utilities ---- */
+@theme inline {
+  /* Fonts */
+  --font-archivo: var(--font-archivo);
+  --font-serif:   var(--font-serif);
+  --font-mono:    var(--font-mono);
+
+  /* Brand colors (OKLCH, canonical from design.json) */
+  --color-paper-0:      oklch(95.9% 0.010 87.5);
+  --color-paper-1:      oklch(92.9% 0.016 86.4);
+  --color-rule:         oklch(86.6% 0.020 84.6);
+  --color-neutral-3:    oklch(75.4% 0.026 83.4);
+  --color-muted:        oklch(51.3% 0.025 83.2);
+  --color-ink:          oklch(27.6% 0.026 235.3);
+  --color-ink-strong:   oklch(21.1% 0.021 237.0);
+
+  /* Brand accent */
+  /* Ochre darkened from 57.6% to 55.0% (WCAG AA fix, Phase 4): white-on-fill 5.19:1,
+     ochre-as-text on paper-0 4.60:1. One token serves both the CTA fill and the
+     ochre link/focus text role. brick-pressed stays darker and already passes. */
+  --color-brick:        oklch(55.0% 0.150 39.6);
+  --color-brick-pressed: oklch(51.1% 0.138 39.9);
+
+  /* Signal palette (light surface) */
+  /* Green darkened from 53.0% to 50.5% so the pill label (signal-green on the
+     paper-1 pill ground) clears AA: on-paper-1 4.53:1, on-paper-0 4.96:1. */
+  --color-signal-green: oklch(50.5% 0.100 157.8);
+  /* Amber darkened from 61.4% to 52.0% (chroma 0.130 -> 0.112 to stay in sRGB gamut)
+     so degraded amber as TEXT clears AA on paper: on-paper-1 4.58:1, on-paper-0 5.01:1
+     (and >= 3:1 for the pill border / warning glyph). Hue held at 70 so it stays a
+     genuine amber, distinct from signal-red (h 29.2) and brand ochre (h 39.6). */
+  --color-signal-amber: oklch(52.0% 0.112 70.0);
+  --color-signal-red:   oklch(52.1% 0.158 29.2);
+  --color-signal-info:  oklch(50.7% 0.056 212.0);
+
+  /* Signal palette (dark operator surface) */
+  --color-signal-green-dk: oklch(72.3% 0.146 156.0);
+  --color-signal-amber-dk: oklch(75.6% 0.137 77.0);
+  --color-signal-red-dk:   oklch(66.3% 0.169 30.7);
+  --color-signal-info-dk:  oklch(71.8% 0.068 209.3);
+
+  /* Dark operator palette */
+  --color-dk-ground: oklch(21.8% 0.016 244.5);
+  --color-dk-panel:  oklch(26.2% 0.019 239.0);
+  --color-dk-grid:   oklch(33.0% 0.023 240.8);
+  --color-dk-text:   oklch(91.3% 0.017 88.0);
+  --color-dk-muted:  oklch(71.0% 0.012 182.7);
+
+  /* Radius scale (crisp, near-square: 0 / 2 / 4 / 6px) */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+
+  /* Fluid type scale */
+  --text-display:  clamp(2.25rem, 1.2rem + 4.2vw, 4rem);
+  --text-headline: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-title:    clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body:     clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-body-ui:  clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-label:    0.6875rem;
+  --text-mono:     0.875rem;
+
+  /* Fluid space scale */
+  --space-neg1: clamp(0.375rem, 0.35rem + 0.1vw, 0.5rem);
+  --space-0:    clamp(0.75rem, 0.7rem + 0.2vw, 1rem);
+  --space-1:    clamp(1rem, 0.9rem + 0.4vw, 1.5rem);
+  --space-2:    clamp(1.5rem, 1.3rem + 0.8vw, 2.5rem);
+  --space-3:    clamp(2.5rem, 2rem + 2vw, 4rem);
+  --space-4:    clamp(4rem, 3rem + 4vw, 7rem);
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+
+  /* Shadow tokens (no blur; hairline structure) */
+  --shadow-stamp: 0 1px 0 0 rgba(15, 26, 33, 0.10);
+  --shadow-modal: 0 2px 0 0 rgba(15, 26, 33, 0.14), 0 0 0 1px rgba(15, 26, 33, 0.08);
+
+  /* Motion easing exposed as theme values */
+  --ease-relay:  cubic-bezier(0.2, 0, 0, 1);
+  --ease-needle: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-rise:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rule:   cubic-bezier(0.2, 0, 0, 1);
+
+  /* shadcn/base-ui token mapping (keeps primitives using our design tokens) */
+  --background:          oklch(95.9% 0.010 87.5);
+  --foreground:          oklch(27.6% 0.026 235.3);
+  --card:                oklch(92.9% 0.016 86.4);
+  --card-foreground:     oklch(27.6% 0.026 235.3);
+  --popover:             oklch(95.9% 0.010 87.5);
+  --popover-foreground:  oklch(27.6% 0.026 235.3);
+  --primary:             oklch(55.0% 0.150 39.6);
+  --primary-foreground:  oklch(95.9% 0.010 87.5);
+  --secondary:           oklch(92.9% 0.016 86.4);
+  --secondary-foreground: oklch(27.6% 0.026 235.3);
+  --muted:               oklch(86.6% 0.020 84.6);
+  --muted-foreground:    oklch(51.3% 0.025 83.2);
+  --accent:              oklch(92.9% 0.016 86.4);
+  --accent-foreground:   oklch(27.6% 0.026 235.3);
+  --destructive:         oklch(52.1% 0.158 29.2);
+  --border:              oklch(86.6% 0.020 84.6);
+  --input:               oklch(86.6% 0.020 84.6);
+  --ring:                oklch(55.0% 0.150 39.6);
+  --radius:              4px;
+}
+
+/* ---- Dark operator surface override ---- */
+/* Applied only to .dark / [data-theme="dark"] elements, not the whole site.
+   Used on /status page body, Gateway dashboard preview, Playground instrument panel. */
+.dark,
+[data-theme="dark"] {
+  --background:         oklch(21.8% 0.016 244.5);
+  --foreground:         oklch(91.3% 0.017 88.0);
+  --card:               oklch(26.2% 0.019 239.0);
+  --card-foreground:    oklch(91.3% 0.017 88.0);
+  --popover:            oklch(26.2% 0.019 239.0);
+  --popover-foreground: oklch(91.3% 0.017 88.0);
+  --primary:            oklch(57.6% 0.150 39.6);
+  --primary-foreground: oklch(91.3% 0.017 88.0);
+  --secondary:          oklch(33.0% 0.023 240.8);
+  --secondary-foreground: oklch(91.3% 0.017 88.0);
+  --muted:              oklch(33.0% 0.023 240.8);
+  --muted-foreground:   oklch(71.0% 0.012 182.7);
+  --accent:             oklch(33.0% 0.023 240.8);
+  --accent-foreground:  oklch(91.3% 0.017 88.0);
+  --destructive:        oklch(66.3% 0.169 30.7);
+  --border:             oklch(33.0% 0.023 240.8);
+  --input:              oklch(33.0% 0.023 240.8);
+  --ring:               oklch(91.3% 0.017 88.0);
+
+  /* Signal overrides for dark surface */
+  --color-signal-green: oklch(72.3% 0.146 156.0);
+  --color-signal-amber: oklch(75.6% 0.137 77.0);
+  --color-signal-red:   oklch(66.3% 0.169 30.7);
+  --color-signal-info:  oklch(71.8% 0.068 209.3);
+
+  /* Brand ochre on dark. The light-surface brick (oklch 55%) fails WCAG AA on the
+     charcoal panel (2.97:1). Lighten it on the dark operator surfaces so every
+     text-brick accent clears AA: the console empty/error onward links, the gateway
+     dashboard-preview hover accents, and the time-window active rule. Verified
+     5.49:1 on panel (#1C262D) and 6.19:1 on ground (#141B21). Ochre stays the
+     action accent here; the dark focus ring stays the light ring (--ring above). */
+  --color-brick:        oklch(70.0% 0.140 45.0);
+  --color-brick-pressed: oklch(77.0% 0.130 46.0);
+}
+
+/* ---- Base element styles ---- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    background-color: var(--color-paper-0);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper-0);
+    color: var(--color-ink);
+  }
+
+  /* Source Serif 4 opt-in for long-form reading surfaces */
+  .font-serif,
+  .prose-serif {
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  }
+
+  /* JetBrains Mono scoped to data/code */
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: var(--text-mono);
+    line-height: 1.55;
+  }
+
+  /* Focus ring: ochre on light, dk-text on dark */
+  :focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible,
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-dk-text);
+  }
+}
+
+/* ============================================================
+   Hover/Press Utility Classes (motion-plan.md section 4)
+   Phase 3.7 implements these mechanically from the motion plan.
+   All CSS transitions, token-bound, reduced-motion-safe.
+   ============================================================ */
+@layer utilities {
+
+  /* ---- .link-underline-draw ----
+     Purpose: underline-draw on text links (action links, in-text links, footer links).
+     The underline draws left-to-right on hover; always visible on coarse-pointer.
+  */
+  .link-underline-draw {
+    color: var(--color-brick);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      background-size var(--dur-flip) var(--ease-rule),
+      color var(--dur-flip-fast) var(--ease-relay);
+  }
+
+  .link-underline-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  .link-underline-draw:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+    background-size: 100% 1px;
+  }
+
+  .link-underline-draw:active {
+    color: var(--color-brick-pressed);
+  }
+
+  /* Coarse pointer: always show underline (no hover available) */
+  @media (pointer: coarse) {
+    .link-underline-draw {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* ---- .nav-rule ----
+     Purpose: the ruled 1px underline on nav items (top-nav, docs left-nav, anchor rail).
+     The rule wipes in from left on hover; the active item carries the ochre rule.
+  */
+  .nav-rule {
+    position: relative;
+    text-decoration: none;
+    color: var(--color-ink);
+    padding-bottom: 3px;
+  }
+
+  .nav-rule::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-flip-fast) var(--ease-rule);
+  }
+
+  .nav-rule:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-rule:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  /* Active nav item: persistent ochre rule */
+  .nav-rule[aria-current="page"]::after,
+  .nav-rule.active::after {
+    background-color: var(--color-brick);
+    transform: scaleX(1);
+  }
+
+  /* Dark surface: ink rule becomes dk-text */
+  .dark .nav-rule::after,
+  [data-theme="dark"] .nav-rule::after {
+    background-color: var(--color-dk-text);
+  }
+
+  .dark .nav-rule[aria-current="page"]::after,
+  [data-theme="dark"] .nav-rule[aria-current="page"]::after,
+  .dark .nav-rule.active::after,
+  [data-theme="dark"] .nav-rule.active::after {
+    background-color: var(--color-brick);
+  }
+
+  /* Coarse pointer: active rule always visible; hover wipe is no-op */
+  @media (pointer: coarse) {
+    .nav-rule[aria-current="page"]::after,
+    .nav-rule.active::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---- .btn-press ----
+     Purpose: the ochre CTA press and the secondary button.
+     Primary: ochre fill steps to brick-pressed on hover; 1px inset on active.
+     Secondary: ink-border, paper-0 background, steps to paper-1 on hover.
+  */
+  .btn-press {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    user-select: none;
+    border: none;
+    transition:
+      background-color var(--dur-flip-fast) var(--ease-relay),
+      transform var(--dur-instant) var(--ease-relay),
+      color var(--dur-flip-fast) var(--ease-relay);
+  }
+
+  /* Primary variant */
+  .btn-press-primary,
+  .btn-press[data-variant="primary"] {
+    background-color: var(--color-brick);
+    color: var(--color-paper-0);
+  }
+
+  .btn-press-primary:hover,
+  .btn-press[data-variant="primary"]:hover {
+    background-color: var(--color-brick-pressed);
+  }
+
+  /* Secondary variant */
+  .btn-press-secondary,
+  .btn-press[data-variant="secondary"] {
+    background-color: var(--color-paper-0);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+  }
+
+  .btn-press-secondary:hover,
+  .btn-press[data-variant="secondary"]:hover {
+    background-color: var(--color-paper-1);
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-press:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  /* Dark surface focus ring */
+  .dark .btn-press:focus-visible,
+  [data-theme="dark"] .btn-press:focus-visible {
+    outline-color: var(--color-dk-text);
+  }
+
+  /* Disabled: flat neutral-3 fill (visibly non-interactive, no brand colour) +
+     ink label so the text reads at >= 4.5:1 on that fill (WCAG AA). */
+  .btn-press:disabled {
+    background-color: var(--color-neutral-3);
+    color: var(--color-ink);
+    cursor: not-allowed;
+    border-color: var(--color-neutral-3);
+  }
+
+  /* Reduced motion: instant state changes, no inset */
+  @media (prefers-reduced-motion: reduce) {
+    .btn-press:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  /* ---- .block-rule-shift ----
+     Purpose: a restrained ruled-border / ground shift on actionable cards and blocks.
+     NOT a float: the ruled boundary tightens, the ground steps. No translateY, no shadow.
+  */
+  .block-rule-shift {
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-paper-0);
+    transition:
+      border-color var(--dur-flip) var(--ease-rule),
+      background-color var(--dur-flip) var(--ease-rule);
+  }
+
+  .block-rule-shift:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-paper-1);
+  }
+
+  .block-rule-shift:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  .block-rule-shift:active {
+    background-color: oklch(90.5% 0.018 86.4);
+  }
+
+  /* Coarse pointer: the hover shift is a no-op; interactivity is carried by the inner link/CTA */
+  @media (pointer: coarse) {
+    .block-rule-shift:hover {
+      border-color: var(--color-rule);
+      background-color: var(--color-paper-0);
+    }
+  }
+
+  /* ---- .field-affordance ----
+     Purpose: form-field focus and hover (inputs, textareas, calculator inputs).
+     2px radius, paper-0, ink-tinted border at rest, ochre focus ring. No glow.
+  */
+  .field-affordance {
+    background-color: var(--color-paper-0);
+    color: var(--color-ink);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--text-body-ui);
+    min-height: 44px;
+    transition:
+      border-color var(--dur-flip-fast) var(--ease-rule);
+  }
+
+  .field-affordance::placeholder {
+    color: var(--color-neutral-3);
+  }
+
+  .field-affordance:hover:not(:focus-visible):not(:disabled) {
+    border-color: var(--color-ink);
+  }
+
+  .field-affordance:focus,
+  .field-affordance:focus-visible {
+    border-color: var(--color-brick);
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  .field-affordance[aria-invalid="true"],
+  .field-affordance.error {
+    border-color: var(--color-signal-red);
+  }
+
+  .field-affordance[aria-invalid="true"]:focus-visible,
+  .field-affordance.error:focus-visible {
+    outline-color: var(--color-signal-red);
+  }
+
+  .field-affordance:disabled {
+    border-color: var(--color-neutral-3);
+    color: var(--color-muted);
+    cursor: not-allowed;
+    background-color: var(--color-paper-1);
+  }
+
+  /* ---- .copy-press ----
+     Purpose: the copy-code button press (copy controls on code blocks, install chips, endpoint URLs).
+     A real button; quiet ground step on hover; 1px inset on active.
+  */
+  .copy-press {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-brick);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 4px 8px;
+    min-height: 44px;
+    transition:
+      background-color var(--dur-flip-fast) var(--ease-relay),
+      transform var(--dur-instant) var(--ease-relay);
+  }
+
+  .copy-press:hover {
+    background-color: var(--color-paper-1);
+  }
+
+  .dark .copy-press:hover,
+  [data-theme="dark"] .copy-press:hover {
+    background-color: var(--color-dk-panel);
+  }
+
+  .copy-press:active {
+    transform: translateY(1px);
+  }
+
+  .copy-press:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  .dark .copy-press:focus-visible,
+  [data-theme="dark"] .copy-press:focus-visible {
+    outline-color: var(--color-dk-text);
+  }
+
+  /* Always visible on coarse pointer (never hover-revealed-only) */
+  @media (pointer: coarse) {
+    .copy-press {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy-press:active {
+      transform: none;
+    }
+  }
+
+  /* ---- .chip-select ----
+     Purpose: stamped select/press for chips, segments, tabs, radio-cards.
+     Equipment-switch affordance. 2px radius, 1px rule border.
+     Selected state: never color alone (ochre rule or check glyph + filled marker).
+  */
+  .chip-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: var(--color-paper-1);
+    color: var(--color-ink);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color var(--dur-flip-fast) var(--ease-relay),
+      transform var(--dur-instant) var(--ease-relay),
+      background-color var(--dur-flip-fast) var(--ease-relay);
+  }
+
+  .chip-select:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* Selected/active: a 1px ochre underline rule (for tabs/tag chips) or the block fills.
+     Label color uses brick-pressed (oklch 51.1% 0.138 39.9, ~#A5441F) rather than brick
+     so the small uppercase text clears WCAG AA on paper-1: ~4.94:1 vs 4.21:1.
+     The border and ::after rule keep using brick so the visual affordance is unchanged. */
+  .chip-select[aria-selected="true"],
+  .chip-select[aria-pressed="true"],
+  .chip-select.selected {
+    border-color: var(--color-brick);
+    color: var(--color-brick-pressed);
+    position: relative;
+  }
+
+  .chip-select[aria-selected="true"]::after,
+  .chip-select[aria-pressed="true"]::after,
+  .chip-select.selected::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-brick);
+  }
+
+  .chip-select:active {
+    transform: translateY(1px);
+  }
+
+  .chip-select:focus-visible {
+    outline: 2px solid var(--color-brick);
+    outline-offset: 2px;
+  }
+
+  .dark .chip-select,
+  [data-theme="dark"] .chip-select {
+    background-color: var(--color-dk-panel);
+    color: var(--color-dk-text);
+    border-color: var(--color-dk-grid);
+  }
+
+  .dark .chip-select:hover,
+  [data-theme="dark"] .chip-select:hover {
+    border-color: var(--color-dk-text);
+  }
+
+  .dark .chip-select:focus-visible,
+  [data-theme="dark"] .chip-select:focus-visible {
+    outline-color: var(--color-dk-text);
+  }
+
+  /* Coarse pointer: selected affordance always visible; hover firm is a no-op */
+  @media (pointer: coarse) {
+    .chip-select:hover {
+      border-color: var(--color-rule);
+    }
+
+    .chip-select[aria-selected="true"],
+    .chip-select[aria-pressed="true"],
+    .chip-select.selected {
+      border-color: var(--color-brick);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip-select:active {
+      transform: none;
+    }
+  }
+
+  /* ---- .pill ----
+     Purpose: status-pill base (HEALTHY / DEGRADED / EJECTED / PROBING).
+     Display-only indicator: NO hover/press motion, NO glow.
+     State flip is a micro-state owned by the signature timeline (Phase 4.5), not a hover behavior.
+  */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-paper-1);
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+
+  .pill-glyph {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  .pill-healthy  { color: var(--color-signal-green); }
+  .pill-degraded { color: var(--color-signal-amber); }
+  .pill-ejected  { color: var(--color-signal-red); }
+  .pill-probing  { color: var(--color-signal-info); }
+
+  /* Dark surface pills use the dark signal variants */
+  .dark .pill,
+  [data-theme="dark"] .pill {
+    background-color: var(--color-dk-panel);
+  }
+
+  .dark .pill-healthy,
+  [data-theme="dark"] .pill-healthy  { color: var(--color-signal-green-dk); }
+  .dark .pill-degraded,
+  [data-theme="dark"] .pill-degraded { color: var(--color-signal-amber-dk); }
+  .dark .pill-ejected,
+  [data-theme="dark"] .pill-ejected  { color: var(--color-signal-red-dk); }
+  .dark .pill-probing,
+  [data-theme="dark"] .pill-probing  { color: var(--color-signal-info-dk); }
+
+  /* No hover/active on pills: they are indicators, not controls */
+
+  /* ---- Accordion / disclosure via grid-template-rows ----
+     Never animates height. Shared pattern across docs nav, contact conditional fields, etc.
+  */
+  .disclosure-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-flip) var(--ease-relay);
+    overflow: hidden;
+  }
+
+  .disclosure-wrapper.open {
+    grid-template-rows: 1fr;
+  }
+
+  .disclosure-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---- Docs mobile nav panel slide-in (from the left) ---- */
+  @keyframes docs-nav-slide-in {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes docs-nav-backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .docs-nav-panel {
+    animation: docs-nav-slide-in var(--dur-flip) var(--ease-relay) both;
+  }
+  .docs-nav-backdrop {
+    animation: docs-nav-backdrop-in var(--dur-flip) var(--ease-relay) both;
+  }
+
+  /* ---- Schematic narrow-width legibility (failover-band + getLogs-walker) ----
+     The two shared schematics carry a fixed viewBox and scale to fit. Below the
+     hero/playground single-column fold (~30rem) the whole figure shrinks far
+     enough that the smallest mono datum and stamped pill labels render under
+     ~7px and read as cramped. This block is a NARROW-ONLY taste pass: it drops
+     the lowest-value secondary labels and nudges the remaining small type up a
+     notch in user (viewBox) units, so the surviving labels stay legible without
+     touching the schematic at any wider width. It adds no new tokens, no motion,
+     and no markup; the named SVG ids (#node-*, #pill-*, #router-core,
+     #range-bar, #chunk-*, #checkpoint-marker) are untouched (these rules target
+     only <text> / <line> leaves by class). font-size on SVG text is in user
+     units, so the bump scales proportionally with the figure. */
+  @media (max-width: 30rem) {
+    /* failover-band: drop the tertiary router formula + its divider rule. */
+    .fb-narrow-hide { display: none; }
+    /* failover-band: enlarge the surviving small mono datum + router caption. */
+    .fb-text-sm { font-size: 11px; }
+    /* failover-band: enlarge the stamped status-pill label (box has headroom). */
+    .fb-pill-label { font-size: 9px; }
+
+    /* getLogs-walker: drop the smallest per-cell log-count datum. The getLogs
+       track downscales harder than the band (it scrolls within a fixed min
+       width), so the surviving labels get a firmer bump. The lane + endpoint
+       labels sit at the track's left edge and never clip. */
+    .gl-narrow-hide { display: none; }
+    /* getLogs-walker: center the surviving block-span datum in its now-single
+       line, and enlarge the range endpoints + lane/checkpoint labels. */
+    .gl-cell-blk { font-size: 10.5px; transform: translateY(5px); }
+    .gl-text-sm { font-size: 12.5px; }
+    .gl-text-label { font-size: 10.5px; }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: Failband, RPC Resilience Kit",
+  "extensions": {
+    "colorMeta": {
+      "paper-0": { "role": "neutral", "displayName": "Paper 0", "canonical": "oklch(95.9% 0.010 87.5)", "hex": "#F4F1EA", "purpose": "Warm manual-stock ground for every light surface.", "tonalRamp": ["oklch(15% 0.006 87.5)","oklch(26% 0.007 87.5)","oklch(38% 0.008 87.5)","oklch(50% 0.009 87.5)","oklch(62% 0.009 87.5)","oklch(74% 0.008 87.5)","oklch(86% 0.007 87.5)","oklch(95% 0.006 87.5)"] },
+      "paper-1": { "role": "neutral", "displayName": "Paper 1", "canonical": "oklch(92.9% 0.016 86.4)", "hex": "#ECE7DC", "purpose": "Deeper ground for panels, cards, code blocks, pill backgrounds.", "tonalRamp": ["oklch(15% 0.010 86.4)","oklch(26% 0.011 86.4)","oklch(38% 0.013 86.4)","oklch(50% 0.015 86.4)","oklch(62% 0.015 86.4)","oklch(74% 0.013 86.4)","oklch(86% 0.011 86.4)","oklch(95% 0.010 86.4)"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "oklch(86.6% 0.020 84.6)", "hex": "#D9D2C4", "purpose": "1px hairline color for rules, gridlines, table cells, dividers.", "tonalRamp": ["oklch(15% 0.012 84.6)","oklch(26% 0.014 84.6)","oklch(38% 0.017 84.6)","oklch(50% 0.019 84.6)","oklch(62% 0.019 84.6)","oklch(74% 0.016 84.6)","oklch(86% 0.014 84.6)","oklch(95% 0.012 84.6)"] },
+      "neutral-3": { "role": "neutral", "displayName": "Neutral 3", "canonical": "oklch(75.4% 0.026 83.4)", "hex": "#B7AE9D", "purpose": "Disabled fills and faint secondary labels.", "tonalRamp": ["oklch(15% 0.016 83.4)","oklch(26% 0.018 83.4)","oklch(38% 0.022 83.4)","oklch(50% 0.025 83.4)","oklch(62% 0.024 83.4)","oklch(74% 0.021 83.4)","oklch(86% 0.018 83.4)","oklch(95% 0.016 83.4)"] },
+      "muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "oklch(51.3% 0.025 83.2)", "hex": "#6E6657", "purpose": "Secondary and metadata text; AA floor on Paper 0.", "tonalRamp": ["oklch(15% 0.015 83.2)","oklch(26% 0.018 83.2)","oklch(38% 0.021 83.2)","oklch(50% 0.024 83.2)","oklch(62% 0.023 83.2)","oklch(74% 0.020 83.2)","oklch(86% 0.017 83.2)","oklch(95% 0.015 83.2)"] },
+      "ink": { "role": "neutral", "displayName": "Ink Blue", "canonical": "oklch(27.6% 0.026 235.3)", "hex": "#1B2A33", "purpose": "Primary type and rule ink, deep near-navy ink-blue.", "tonalRamp": ["oklch(15% 0.016 235.3)","oklch(26% 0.018 235.3)","oklch(38% 0.022 235.3)","oklch(50% 0.025 235.3)","oklch(62% 0.024 235.3)","oklch(74% 0.021 235.3)","oklch(86% 0.018 235.3)","oklch(95% 0.016 235.3)"] },
+      "ink-strong": { "role": "neutral", "displayName": "Ink Strong", "canonical": "oklch(21.1% 0.021 237.0)", "hex": "#0F1A21", "purpose": "Headings and maximum-contrast moments.", "tonalRamp": ["oklch(15% 0.013 237)","oklch(26% 0.015 237)","oklch(38% 0.017 237)","oklch(50% 0.020 237)","oklch(62% 0.020 237)","oklch(74% 0.017 237)","oklch(86% 0.014 237)","oklch(95% 0.013 237)"] },
+      "brick": { "role": "primary", "displayName": "Brand Ochre", "canonical": "oklch(55.0% 0.150 39.6)", "hex": "#B74B22", "purpose": "Brand accent: primary CTAs, brand mark, action links, focus ring. Darkened from oklch(57.6% ...) for WCAG AA: white-on-fill 5.19:1, ochre-as-text on paper-0 4.60:1.", "tonalRamp": ["oklch(15% 0.090 39.6)","oklch(26% 0.107 39.6)","oklch(38% 0.124 39.6)","oklch(50% 0.142 39.6)","oklch(62% 0.140 39.6)","oklch(74% 0.121 39.6)","oklch(86% 0.104 39.6)","oklch(95% 0.090 39.6)"] },
+      "brick-pressed": { "role": "primary", "displayName": "Brick Pressed", "canonical": "oklch(51.1% 0.138 39.9)", "hex": "#A5441F", "purpose": "Pressed / hover step for the brand accent.", "tonalRamp": ["oklch(15% 0.083 39.9)","oklch(26% 0.098 39.9)","oklch(38% 0.115 39.9)","oklch(50% 0.131 39.9)","oklch(62% 0.128 39.9)","oklch(74% 0.112 39.9)","oklch(86% 0.095 39.9)","oklch(95% 0.083 39.9)"] },
+      "signal-green": { "role": "secondary", "displayName": "Signal Green", "canonical": "oklch(53.0% 0.100 157.8)", "hex": "#2F7D55", "purpose": "Semantic: healthy / passing / routed (light surface).", "tonalRamp": ["oklch(15% 0.060 157.8)","oklch(26% 0.071 157.8)","oklch(38% 0.083 157.8)","oklch(50% 0.095 157.8)","oklch(62% 0.093 157.8)","oklch(74% 0.081 157.8)","oklch(86% 0.069 157.8)","oklch(95% 0.060 157.8)"] },
+      "signal-amber": { "role": "secondary", "displayName": "Signal Amber", "canonical": "oklch(52.0% 0.112 70.0)", "hex": "#915B02", "purpose": "Semantic: degraded / rate-limited / warning (light surface). Darkened from oklch(61.4% 0.130 70.0) for WCAG AA as text: on paper-1 4.60:1, on paper-0 5.03:1. Chroma trimmed to 0.112 to stay in sRGB gamut; hue 70 kept so it reads as genuine amber, distinct from signal-red (h 29.2) and brand ochre (h 39.6).", "tonalRamp": ["oklch(15% 0.067 70)","oklch(26% 0.079 70)","oklch(38% 0.093 70)","oklch(50% 0.106 70)","oklch(62% 0.104 70)","oklch(74% 0.090 70)","oklch(86% 0.077 70)","oklch(95% 0.067 70)"] },
+      "signal-red": { "role": "secondary", "displayName": "Signal Red", "canonical": "oklch(52.1% 0.158 29.2)", "hex": "#B23A2E", "purpose": "Semantic: ejected / failed / 429 (light surface).", "tonalRamp": ["oklch(15% 0.095 29.2)","oklch(26% 0.112 29.2)","oklch(38% 0.131 29.2)","oklch(50% 0.150 29.2)","oklch(62% 0.147 29.2)","oklch(74% 0.128 29.2)","oklch(86% 0.109 29.2)","oklch(95% 0.095 29.2)"] },
+      "signal-info": { "role": "secondary", "displayName": "Signal Info-Slate", "canonical": "oklch(50.7% 0.056 212.0)", "hex": "#3C6E78", "purpose": "Semantic: probing / informational; the only cool accent, muted on purpose (light surface).", "tonalRamp": ["oklch(15% 0.034 212)","oklch(26% 0.040 212)","oklch(38% 0.046 212)","oklch(50% 0.053 212)","oklch(62% 0.052 212)","oklch(74% 0.045 212)","oklch(86% 0.039 212)","oklch(95% 0.034 212)"] },
+      "signal-green-dk": { "role": "secondary", "displayName": "Signal Green (dark)", "canonical": "oklch(72.3% 0.146 156.0)", "hex": "#46C07E", "purpose": "Healthy / passing / routed on the dark operator surface.", "tonalRamp": ["oklch(15% 0.088 156)","oklch(26% 0.104 156)","oklch(38% 0.121 156)","oklch(50% 0.139 156)","oklch(62% 0.136 156)","oklch(74% 0.118 156)","oklch(86% 0.101 156)","oklch(95% 0.088 156)"] },
+      "signal-amber-dk": { "role": "secondary", "displayName": "Signal Amber (dark)", "canonical": "oklch(75.6% 0.137 77.0)", "hex": "#E0A33A", "purpose": "Degraded / rate-limited / warning on the dark operator surface.", "tonalRamp": ["oklch(15% 0.082 77)","oklch(26% 0.097 77)","oklch(38% 0.114 77)","oklch(50% 0.130 77)","oklch(62% 0.127 77)","oklch(74% 0.111 77)","oklch(86% 0.095 77)","oklch(95% 0.082 77)"] },
+      "signal-red-dk": { "role": "secondary", "displayName": "Signal Red (dark)", "canonical": "oklch(66.3% 0.169 30.7)", "hex": "#E8634F", "purpose": "Ejected / failed / 429 on the dark operator surface.", "tonalRamp": ["oklch(15% 0.101 30.7)","oklch(26% 0.120 30.7)","oklch(38% 0.140 30.7)","oklch(50% 0.161 30.7)","oklch(62% 0.157 30.7)","oklch(74% 0.137 30.7)","oklch(86% 0.117 30.7)","oklch(95% 0.101 30.7)"] },
+      "signal-info-dk": { "role": "secondary", "displayName": "Signal Info-Slate (dark)", "canonical": "oklch(71.8% 0.068 209.3)", "hex": "#6FB0BB", "purpose": "Probing / informational on the dark operator surface.", "tonalRamp": ["oklch(15% 0.041 209.3)","oklch(26% 0.048 209.3)","oklch(38% 0.056 209.3)","oklch(50% 0.065 209.3)","oklch(62% 0.063 209.3)","oklch(74% 0.055 209.3)","oklch(86% 0.047 209.3)","oklch(95% 0.041 209.3)"] },
+      "dk-ground": { "role": "neutral", "displayName": "Dark Ground", "canonical": "oklch(21.8% 0.016 244.5)", "hex": "#141B21", "purpose": "Operator-surface background, warm charcoal-blue (never crypto-black).", "tonalRamp": ["oklch(15% 0.010 244.5)","oklch(26% 0.011 244.5)","oklch(38% 0.013 244.5)","oklch(50% 0.015 244.5)","oklch(62% 0.015 244.5)","oklch(74% 0.013 244.5)","oklch(86% 0.011 244.5)","oklch(95% 0.010 244.5)"] },
+      "dk-panel": { "role": "neutral", "displayName": "Dark Panel", "canonical": "oklch(26.2% 0.019 239.0)", "hex": "#1C262D", "purpose": "Raised panels and cards on the dark surface.", "tonalRamp": ["oklch(15% 0.011 239)","oklch(26% 0.013 239)","oklch(38% 0.016 239)","oklch(50% 0.018 239)","oklch(62% 0.018 239)","oklch(74% 0.015 239)","oklch(86% 0.013 239)","oklch(95% 0.011 239)"] },
+      "dk-grid": { "role": "neutral", "displayName": "Dark Grid", "canonical": "oklch(33.0% 0.023 240.8)", "hex": "#2B3740", "purpose": "Gridlines and hairlines on the dark surface (low alpha).", "tonalRamp": ["oklch(15% 0.014 240.8)","oklch(26% 0.016 240.8)","oklch(38% 0.019 240.8)","oklch(50% 0.022 240.8)","oklch(62% 0.021 240.8)","oklch(74% 0.019 240.8)","oklch(86% 0.016 240.8)","oklch(95% 0.014 240.8)"] },
+      "dk-text": { "role": "neutral", "displayName": "Dark Text", "canonical": "oklch(91.3% 0.017 88.0)", "hex": "#E7E2D6", "purpose": "Primary text on dark, the warm paper color echoed back.", "tonalRamp": ["oklch(15% 0.010 88)","oklch(26% 0.012 88)","oklch(38% 0.014 88)","oklch(50% 0.016 88)","oklch(62% 0.016 88)","oklch(74% 0.014 88)","oklch(86% 0.012 88)","oklch(95% 0.010 88)"] },
+      "dk-muted": { "role": "neutral", "displayName": "Dark Muted", "canonical": "oklch(71.0% 0.012 182.7)", "hex": "#9AA4A2", "purpose": "Secondary text on the dark surface.", "tonalRamp": ["oklch(15% 0.007 182.7)","oklch(26% 0.009 182.7)","oklch(38% 0.010 182.7)","oklch(50% 0.011 182.7)","oklch(62% 0.011 182.7)","oklch(74% 0.010 182.7)","oklch(86% 0.008 182.7)","oklch(95% 0.007 182.7)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Archivo 700. Page-defining headlines, the failure-and-fix statements. Archivo Expanded for a single signage hero word." },
+      "headline": { "displayName": "Headline", "purpose": "Archivo 600. Section openers and numbered section titles." },
+      "title": { "displayName": "Title", "purpose": "Archivo 600. Card titles, sub-section heads, panel headers." },
+      "body": { "displayName": "Body (reading)", "purpose": "Source Serif 4 400. Docs and blog reading prose; measured 68 to 75ch column." },
+      "body-ui": { "displayName": "Body UI", "purpose": "Archivo 400. Marketing running text, control and form copy, table and dashboard labels." },
+      "label": { "displayName": "Stamped Label", "purpose": "Archivo 600, 11px, +0.06em, uppercase. Section numbers, status-pill labels, eyebrows, column heads." },
+      "mono": { "displayName": "Mono Data", "purpose": "JetBrains Mono 400. Code, addresses, error strings, block heights, CU numbers ONLY. Never body, never headline." }
+    },
+    "fonts": [
+      { "name": "Archivo", "role": "display + ui", "source": "Google Fonts (Omnibus-Type)", "url": "https://fonts.google.com/specimen/Archivo", "offBanList": true, "note": "Grotesque drawn for signage and small-space data; machined + stamped. Archivo Expanded available for headline signage." },
+      { "name": "Source Serif 4", "role": "body (docs + blog)", "source": "Google Fonts (Adobe)", "url": "https://fonts.google.com/specimen/Source+Serif+4", "offBanList": true, "note": "Workmanlike bracketed text serif; the printed-spec-document cue. Not a display serif, so out of Fraunces/Playfair/Cormorant territory." },
+      { "name": "JetBrains Mono", "role": "mono (code + data)", "source": "Google Fonts (JetBrains)", "url": "https://fonts.google.com/specimen/JetBrains+Mono", "offBanList": true, "note": "Purpose-cut for code legibility with clear 0/O/1/l/I; not the OS default, not the banned IBM Plex Mono." }
+    ],
+    "radii": [
+      { "name": "none", "value": "0px", "purpose": "Rules, table cells, gridlines, full-bleed bands." },
+      { "name": "sm", "value": "2px", "purpose": "Inputs, signal pills, code chips, stamped labels." },
+      { "name": "md", "value": "4px", "purpose": "Cards, panels, buttons." },
+      { "name": "lg", "value": "6px", "purpose": "Modals, largest dashboard panels. No pill, no 999px." }
+    ],
+    "shadows": [
+      { "name": "stamp", "value": "0 1px 0 0 rgba(15, 26, 33, 0.10)", "purpose": "Single tight hard 1px offset for the largest raised dashboard panels; reads like card pressed onto paper. No blur." },
+      { "name": "modal", "value": "0 2px 0 0 rgba(15, 26, 33, 0.14), 0 0 0 1px rgba(15, 26, 33, 0.08)", "purpose": "Centered modal dialogs only; 2px hard offset plus 1px containing hairline. No soft ambient glow, ever." }
+    ],
+    "motion": [
+      { "name": "ease-relay", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "The relay-switch settle. Ease-out exponential; the default for state flips (pill flips, schematic re-route, button state). No bounce, no elastic." },
+      { "name": "ease-needle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The needle-settle for instrument readings (sparkline values, gauge ticks). Ease-out expo with at most a single tiny overshoot; never springy." },
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "General-purpose ease-out for reveals and the Home page-load sequence." },
+      { "name": "duration-flip", "value": "120ms", "purpose": "Fast state flips: status pill change, button press, hover underline. Lower bound of the state-flip range." },
+      { "name": "duration-state", "value": "200ms", "purpose": "Standard state transition: schematic edge re-route, panel state change." },
+      { "name": "duration-settle", "value": "260ms", "purpose": "Upper bound for a state flip; the relay settling, the needle coming to rest." },
+      { "name": "duration-load-in", "value": "300ms", "purpose": "Lower bound for the orchestrated Home page-load steps (per-element)." },
+      { "name": "duration-load-seq", "value": "600ms", "purpose": "Upper bound for the full Home page-load sequence; the failover schematic draws and the status band fills, then stillness." },
+      { "name": "stagger-step", "value": "60ms", "purpose": "Inter-element delay in the single composed Home reveal. Keep total under duration-load-seq." }
+    ],
+    "motionDoctrine": {
+      "feel": "Procedural, exact, restrained, instrument-like. Mechanical, never playful, never decorative.",
+      "animatableProperties": ["transform", "opacity"],
+      "neverAnimate": ["width", "height", "top", "left", "margin", "padding", "any layout property"],
+      "curves": "Ease-out exponential only (relay-switch / needle-settle). No bounce, no elastic, no overshoot beyond a single tiny needle-settle.",
+      "pageLoad": "One orchestrated, restrained reveal on Home (schematic draws and settles, status band fills, single composed sequence), then stillness. No scroll-jacking, no per-section pop-in.",
+      "signature": "The two Playground demos carry the budget: the Failover Reveal (provider ejected, circuit breaker trips, request reroutes by the canon ranking, schematic edge re-routes with a relay-switch feel, status pill flips green to red to amber to green, request log scrolls like a real console) and the getLogs Backfill Walker (range issued, hits more-than-10000-results, range bar mechanically halves, retries, stamps a checkpoint marker, survives a simulated crash and resumes). Deterministic and honest, never a looping GIF.",
+      "operatorSurface": "Status console sparklines and pills update with restrained, plausible, instrument-like motion (values tick, needles settle); nothing pulses or glows.",
+      "everythingElse": "Near-zero motion: a 1px rule underline on link hover, a subtle button press, nothing more.",
+      "reducedMotion": "prefers-reduced-motion: reduce disables the Home page-load, the relay/needle animation, sparkline tweening, and log auto-scroll; state changes become instantaneous and the demos stay fully usable. No essential information conveyed by motion alone."
+    },
+    "breakpoints": [
+      { "name": "narrow", "value": "375px", "purpose": "Phone; single-column, collapsed nav, dense tables scroll horizontally." },
+      { "name": "mid", "value": "834px", "purpose": "Tablet; two-column where structure allows, docs left-nav may collapse to a drawer." },
+      { "name": "wide", "value": "1440px", "purpose": "Desktop / operator monitor; full grid, full dashboard density." }
+    ],
+    "typeScale": {
+      "note": "Marketing display steps (px) and docs reading guidance.",
+      "displaySteps": [14, 16, 18, 22, 28, 36, 48, 64],
+      "docsBody": { "size": "16 to 18px", "lineHeight": "1.65", "measure": "68 to 75ch", "font": "Source Serif 4" },
+      "labelCaps": { "size": "11 to 12px", "tracking": "+0.06em", "font": "Archivo", "case": "uppercase" }
+    },
+    "themeOverride": {
+      "strategy": "Theme by function. Light is the brand default. A .dark / [data-theme=\"dark\"] block carries the dark operator palette. No global user toggle.",
+      "selector": ".dark, [data-theme=\"dark\"]",
+      "appliesTo": ["/status (Status console)", "Gateway dashboard preview component on /gateway", "Playground instrument panel inside the light /playground page"],
+      "tokenMap": {
+        "--surface-ground": "dk-ground (#141B21)",
+        "--surface-panel": "dk-panel (#1C262D)",
+        "--surface-grid": "dk-grid (#2B3740)",
+        "--text-primary": "dk-text (#E7E2D6)",
+        "--text-muted": "dk-muted (#9AA4A2)",
+        "--signal-green": "signal-green-dk (#46C07E)",
+        "--signal-amber": "signal-amber-dk (#E0A33A)",
+        "--signal-red": "signal-red-dk (#E8634F)",
+        "--signal-info": "signal-info-dk (#6FB0BB)",
+        "--color-brick": "oklch(70.0% 0.140 45.0) (#C28347 approx) — brand ochre lightened for dark surfaces so action accents and focus rings clear WCAG AA: 5.49:1 on dark-panel, 6.19:1 on dark-ground",
+        "--color-brick-pressed": "oklch(77.0% 0.130 46.0) — pressed/hover step on dark"
+      }
+    },
+    "densityBySurface": {
+      "marketing": "Structural but breathing: generous vertical rhythm, wide gutters, the grid visible as a feature (numbered sections, ruled dividers), not packed.",
+      "operatorAndData": "Packed and tabular: tight 28 to 36px rows, monospace columns aligned, no decorative whitespace; reads like a real console / spec sheet. Status console, Gateway dashboard preview, Playground request log, Pricing comparison + calculator, Docs API reference tables.",
+      "docsProse": "Medium: a measured 68 to 75ch serif column, full-width-of-column code blocks, persistent left nav, in-page anchors."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The brand call to action; warm ochre, used sparingly so it stays the loudest thing on a screen.",
+      "html": "<button class=\"ds-btn-primary\">START AN ENGAGEMENT</button>",
+      "css": ".ds-btn-primary { background: var(--color-brick, #B74B22); color: var(--color-paper-0, #F4F1EA); font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 22px; border: none; border-radius: 4px; cursor: pointer; transition: background 140ms cubic-bezier(0.2,0,0,1), transform 140ms cubic-bezier(0.2,0,0,1); } .ds-btn-primary:hover { background: var(--color-brick-pressed, #A5441F); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-brick, #B74B22); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The quiet companion to the primary; ruled outline on paper, for view-docs against start-an-engagement.",
+      "html": "<button class=\"ds-btn-secondary\">VIEW THE DOCS</button>",
+      "css": ".ds-btn-secondary { background: var(--color-paper-0, #F4F1EA); color: var(--color-ink, #1B2A33); font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 22px; border: 1px solid var(--color-ink, #1B2A33); border-radius: 4px; cursor: pointer; transition: background 140ms cubic-bezier(0.2,0,0,1); } .ds-btn-secondary:hover { background: var(--color-paper-1, #ECE7DC); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-brick, #B74B22); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pill: Healthy",
+      "kind": "chip",
+      "refersTo": "status-pill-healthy",
+      "description": "Operational status indicator. A 2px stamped rectangle (not a lozenge), with a glyph plus a text label so it never relies on color alone.",
+      "html": "<span class=\"ds-pill ds-pill-healthy\"><svg class=\"ds-pill-glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"currentColor\"/></svg>HEALTHY</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 5px; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; background: var(--color-paper-1, #ECE7DC); border: 1px solid currentColor; } .ds-pill-glyph { width: 10px; height: 10px; } .ds-pill-healthy { color: var(--color-signal-green, #2F7D55); }"
+    },
+    {
+      "name": "Status Pill: Degraded",
+      "kind": "chip",
+      "refersTo": "status-pill-degraded",
+      "description": "Degraded / rate-limited state. Hollow warning-triangle glyph plus label; signal-amber, distinct from brand-ochre.",
+      "html": "<span class=\"ds-pill ds-pill-degraded\"><svg class=\"ds-pill-glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1.5 L11 10.5 H1 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"6\" y1=\"5\" x2=\"6\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg>DEGRADED</span>",
+      "css": ".ds-pill-degraded { color: var(--color-signal-amber, #915B02); }"
+    },
+    {
+      "name": "Status Pill: Ejected",
+      "kind": "chip",
+      "refersTo": "status-pill-ejected",
+      "description": "Ejected / failed / 429 state. Open-square-with-x glyph plus label; signal-red.",
+      "html": "<span class=\"ds-pill ds-pill-ejected\"><svg class=\"ds-pill-glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M4 4 L8 8 M8 4 L4 8\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg>EJECTED</span>",
+      "css": ".ds-pill-ejected { color: var(--color-signal-red, #B23A2E); }"
+    },
+    {
+      "name": "Status Pill: Probing",
+      "kind": "chip",
+      "refersTo": "status-pill-info",
+      "description": "Informational / probing-back-in state. Ring glyph plus label; muted info-slate, the only cool accent.",
+      "html": "<span class=\"ds-pill ds-pill-info\"><svg class=\"ds-pill-glyph\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>PROBING</span>",
+      "css": ".ds-pill-info { color: var(--color-signal-info, #3C6E78); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Reads like a printed form field; 2px radius, ruled border, ochre focus with no glow.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">MONTHLY SPEND BAND</span><input class=\"ds-input\" type=\"text\" placeholder=\"e.g. $80 to $150 / mo\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-field-label { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted, #6E6657); } .ds-input { font-family: Archivo, system-ui, sans-serif; font-size: 15px; color: var(--color-ink, #1B2A33); background: var(--color-paper-0, #F4F1EA); border: 1px solid var(--color-rule, #D9D2C4); border-radius: 2px; padding: 10px 12px; transition: border-color 140ms cubic-bezier(0.2,0,0,1); } .ds-input::placeholder { color: var(--color-neutral-3, #B7AE9D); } .ds-input:focus-visible { outline: 2px solid var(--color-brick, #B74B22); outline-offset: 2px; border-color: var(--color-brick, #B74B22); }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-chip",
+      "description": "First-class content type; full-width-of-column, ruled top border, JetBrains Mono, copyable. Real code, never a screenshot.",
+      "html": "<figure class=\"ds-code\"><figcaption class=\"ds-code-cap\">INSTALL<button class=\"ds-code-copy\">COPY</button></figcaption><pre class=\"ds-code-body\"><span class=\"ds-tok-fn\">npm</span> i failband</pre></figure>",
+      "css": ".ds-code { background: var(--color-paper-1, #ECE7DC); border-radius: 4px; border-top: 1px solid var(--color-rule, #D9D2C4); overflow: hidden; } .ds-code-cap { display: flex; justify-content: space-between; align-items: center; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.06em; color: var(--color-muted, #6E6657); padding: 6px 12px; border-bottom: 1px solid var(--color-rule, #D9D2C4); } .ds-code-copy { font: inherit; color: var(--color-brick, #B74B22); background: none; border: none; cursor: pointer; } .ds-code-body { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.55; color: var(--color-ink, #1B2A33); padding: 12px; margin: 0; white-space: pre; } .ds-tok-fn { color: var(--color-brick-pressed, #A5441F); }"
+    },
+    {
+      "name": "Failover-Band Schematic",
+      "kind": "custom",
+      "refersTo": "schematic",
+      "description": "Signature hero diagram. Ink-on-paper wiring-diagram line work: provider nodes as stamped rectangles, a central router block, a dashed health-check return path, signal color only where status is shown. Never decorative node-graph art.",
+      "html": "<svg class=\"ds-schematic\" viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"Failover band: three providers route through the Failband router; one is ejected and traffic reroutes to the highest-block healthy provider.\"><rect class=\"ds-node ds-node-healthy\" x=\"8\" y=\"10\" width=\"86\" height=\"26\"/><rect class=\"ds-node ds-node-ejected\" x=\"8\" y=\"47\" width=\"86\" height=\"26\"/><rect class=\"ds-node ds-node-healthy\" x=\"8\" y=\"84\" width=\"86\" height=\"26\"/><rect class=\"ds-router\" x=\"150\" y=\"47\" width=\"60\" height=\"26\"/><path class=\"ds-edge ds-edge-on\" d=\"M94 23 H122 V60 H150\"/><path class=\"ds-edge ds-edge-off\" d=\"M94 60 H150\"/><path class=\"ds-edge ds-edge-on\" d=\"M94 97 H122 V60 H150\"/><path class=\"ds-edge ds-edge-probe\" d=\"M180 73 V92 H40 V73\"/></svg>",
+      "css": ".ds-schematic { width: 100%; height: auto; background: var(--color-paper-0, #F4F1EA); } .ds-node { fill: var(--color-paper-1, #ECE7DC); stroke: var(--color-ink, #1B2A33); stroke-width: 1.25; rx: 2; } .ds-router { fill: var(--color-paper-1, #ECE7DC); stroke: var(--color-ink, #1B2A33); stroke-width: 1.5; rx: 2; } .ds-node-healthy { stroke: var(--color-signal-green, #2F7D55); } .ds-node-ejected { stroke: var(--color-signal-red, #B23A2E); } .ds-edge { fill: none; stroke-width: 1.25; } .ds-edge-on { stroke: var(--color-signal-green, #2F7D55); } .ds-edge-off { stroke: var(--color-signal-red, #B23A2E); stroke-dasharray: 3 3; opacity: 0.5; } .ds-edge-probe { stroke: var(--color-signal-info, #3C6E78); stroke-dasharray: 4 4; fill: none; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Field-manual nav: Archivo body-ui, ink on paper, a single 1px rule underline on hover/active (not a pill or fill).",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-active\" href=\"/library\">Library</a><a class=\"ds-nav-link\" href=\"/playground\">Playground</a><a class=\"ds-nav-link\" href=\"/status\">Status</a><a class=\"ds-nav-link\" href=\"/docs\">Docs</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 22px; font-family: Archivo, system-ui, sans-serif; font-size: 15px; } .ds-nav-link { color: var(--color-ink, #1B2A33); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: border-color 140ms cubic-bezier(0.2,0,0,1); } .ds-nav-link:hover { border-bottom-color: var(--color-rule, #D9D2C4); } .ds-nav-active { border-bottom-color: var(--color-brick, #B74B22); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-brick, #B74B22); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The network-operations field manual, a ring-bound reliability handbook brought to the web.",
+    "overview": "Failband is the printed reliability handbook a telco or an airline keeps open on the desk in the operations room: ink on warm manual stock, a strict visible engineering grid, numbered sections, a green / amber / red signal legend stamped on the cover, and clean schematic diagrams of the failover band drawn the way a wiring diagram is drawn. The whole system reads as serious infrastructure SRE tooling. If a reader cropped the logo off any screen, the honest guess should be 'this is a reliability and observability tool for backend engineers,' and never 'web3,' and never one of the named competitors (eRPC, Alchemy, dRPC, QuickNode). The density is deliberately two-track: structural but breathing on the marketing and reading surfaces, and packed and tabular where data lives. This system explicitly rejects the entire crypto-infrastructure category look (no neon, no violet or electric-blue accent, no glassmorphism, no gradient-mesh, no blockchain cubes, no dark-violet-glass eRPC/Alchemy/dRPC/QuickNode palette) and equally rejects the reflex over-correction into a stark bloodless all-white one-mono-font devtool. Light here means warm, structural, and printed-feeling.",
+    "keyCharacteristics": [
+      "Ink on warm paper (#1B2A33 on #F4F1EA), never #000 on #fff, a printed-manual ground rather than a cold canvas.",
+      "A strict, visible engineering grid as a feature: ruled hairlines, gridlines, numbered sections, schematic SVG, the structure of a spec sheet.",
+      "A strictly semantic green / amber / red / info-slate signal palette borrowed from an ops console; signals are status, never decoration.",
+      "One warm ochre accent (#B74B22) carries brand and CTAs; held distinct from the amber warning signal by hue and context.",
+      "Near-square corners (0 / 2 / 4 / 6px, no pill); stamped, form-field, equipment-label feel.",
+      "Theme by function: a warm light brand by default, a genuinely dark operator surface only where an always-on console honestly earns it. No global toggle.",
+      "Type that reads as serious manual signage (Archivo) over handbook reading prose (Source Serif 4), with monospace (JetBrains Mono) scoped strictly to code and data.",
+      "Mechanical, instrument-like motion concentrated in the live demos; everything else is near-still."
+    ],
+    "rules": [
+      { "name": "The Signal-Is-Status Rule", "body": "Green, amber, red, and info-slate are reserved for genuine operational state and nothing else. They never decorate a heading, fill a card for variety, or accent a graphic. If a green appears on screen, something is healthy; if a red appears, something is ejected.", "section": "colors" },
+      { "name": "The Two Ambers Rule", "body": "Brand Ochre (#B74B22) is for action and identity; Signal Amber (#915B02) is for the degraded state only. They are separated by hue and by context and must never collide: never style a CTA in signal-amber, never render a warning in brand-ochre.", "section": "colors" },
+      { "name": "The Warm-Paper Rule", "body": "The ground is #F4F1EA, not #FFFFFF, everywhere on the light brand. Pure white is prohibited; the warmth is the difference between a printed manual and a blank SaaS canvas. The dark ground is #141B21, never #000000.", "section": "colors" },
+      { "name": "The One-Cool-Accent Rule", "body": "Info-Slate is the only cool hue in the system and it is deliberately desaturated. No electric blue, no violet, no cyan ever enters the palette; that is the category reflex this brand exists to reject.", "section": "colors" },
+      { "name": "The Mono-Is-Data Rule", "body": "Monospace is the instrument for code, addresses, error strings, block heights, and CU numbers only. It is never the body voice, never a headline affectation, never used to signal 'technical' decoratively. If a string of mono is on screen, it is real data or real code a reader could copy.", "section": "typography" },
+      { "name": "The Stamped-Label Rule", "body": "Caps are reserved for the 11px tracked Archivo label: section numbers, pill labels, eyebrows, column heads. Body copy is never set in all caps.", "section": "typography" },
+      { "name": "The Signage-Over-Reading Rule", "body": "Archivo leads at display and UI sizes (the signage and the controls); Source Serif 4 leads for sustained reading (docs and blog). One face never does the other's job: the serif is not a headline display face, and the grotesque is not the docs reading body.", "section": "typography" },
+      { "name": "The Hairline-Not-Shadow Rule", "body": "Structure comes from rules and tonal steps, not shadows. Before adding a shadow, add a 1px Rule border or step the ground to Paper 1 instead. Shadows appear only on genuinely floating surfaces (modals, the top dashboard panels), never on resting cards, list items, or buttons.", "section": "elevation" },
+      { "name": "The No-Glow Rule", "body": "No soft ambient shadow, no colored glow, no blur halo, ever. A signal pill does not glow; it is a stamped rectangle that holds its color. On the dark operator surface the signals read as lit by sitting at moderate chroma against charcoal-blue, not by any CSS glow or filter.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground warm: Paper 0 (#F4F1EA) on light, Dark Ground (#141B21) on dark. Never #FFFFFF, never #000000.",
+      "Do treat green / amber / red / info-slate as strictly semantic operational status, and always pair each with a glyph and a stamped text label so it never relies on color alone.",
+      "Do carry brand and CTAs on the single warm ochre (#B74B22), held distinct by hue and context from the amber degraded signal.",
+      "Do build structure from 1px hairline rules and the Paper 0 to Paper 1 tonal step; let the visible engineering grid, numbered sections, and ruled dividers be a feature.",
+      "Do scope monospace (JetBrains Mono) to code, addresses, error strings, block heights, and CU numbers only; set marketing and UI copy in Archivo, and docs and blog reading prose in Source Serif 4.",
+      "Do keep corners near-square (0 / 2 / 4 / 6px); render status indicators as 2px stamped rectangles, not lozenges.",
+      "Do draw the failover band, the request-routing path, and the health-check loop as precise ink-on-paper SVG schematics, and make the live Playground demos and the Status console genuinely real, deterministic, and honest.",
+      "Do show honest numbers: composite uptime in the 99.9 to 99.97 percent range, real CU costs, real error strings, named incidents; every claim resolves to a checkable artifact.",
+      "Do make motion mechanical and instrument-like (relay-switch settle, needle-settle), ease-out exponential only, animate transform and opacity only, and honor prefers-reduced-motion with instant state changes.",
+      "Do put dark only where an always-on operator screen honestly earns it (Status console, Gateway dashboard preview, the Playground instrument panel inside a light page)."
+    ],
+    "donts": [
+      "Don't use any crypto-category reflex move: no neon cyan or magenta glow, no iridescent or violet gradient hero, no particle field, no glowing grid floor, no cyberpunk HUD, no blockchain cube or rendered coin.",
+      "Don't borrow the eRPC / Alchemy / dRPC / QuickNode house style: no dark hero with a violet or electric-blue accent, no glossy gradient cards, no abstract node-graph hero art, no dark-violet-glass palette.",
+      "Don't use glassmorphism or the Linear / Vercel startup look: no frosted translucent panels, no charcoal-to-violet gradient hero, no faint-purple aura, no big-number-plus-three-identical-stat-cards row.",
+      "Don't ship a memecoin or hype look: no rockets, no 'gm' or 'wen,' no countdown timers, no mascots, no 'to the moon.'",
+      "Don't fall into the generic Webflow / Stripe-clean SaaS template: no identical icon-heading-blurb cards marching down the page, no stock developers high-fiving, no abstract 3D blob hero, no gradient-mesh background standing in for real schematic content.",
+      "Don't over-correct into a clinical all-white minimalist devtool: not a stark cold canvas, not one mono font carrying everything, not a single bloodless hairline with no warmth or signal color.",
+      "Don't fake the product surfaces: no looping-GIF simulator, no frozen or impossible status numbers, no flat 100 percent uptime, no sparklines that do not move, no 429-rate that never changes during a modeled incident, no cost calculator with fake precision.",
+      "Don't let a status pill be decorative, let an uptime badge resolve to nothing, or render provider names, block heights, CU costs, or error strings in anything but real monospace.",
+      "Don't use Inter, DM Sans, Space Grotesk, or any reflex-list face as the workhorse; don't set body copy in monospace; don't add a global light / dark toggle.",
+      "Don't use a side-stripe colored border (border-left greater than 1px), gradient text (background-clip: text), a soft ambient glow, a pill radius (999px), or an em dash anywhere."
+    ]
+  }
+}

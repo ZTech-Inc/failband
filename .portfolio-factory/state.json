@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "skill": "portfolio-factory",
+  "slug": "failband",
+  "projectName": "Failband",
+  "concept": "Multi-provider RPC failover and adaptive log-fetching: an open-source library (failband, MIT), a hosted gateway, and three reliability-hardening service tiers that stop dApp backends, indexers, and bots from breaking on 429 rate-limits and 10K-log caps.",
+  "mode": "full",
+  "coordination": "mediated",
+  "domainBias": "web3",
+  "createdAt": "2026-06-13T20:54:47Z",
+  "updatedAt": "2026-06-13T21:05:00Z",
+  "status": "complete",
+  "completedAt": "2026-06-14T09:55:00Z",
+  "phase": 10,
+  "runNotes": [
+    "coordination=mediated: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS not set, so teams precondition unmet (not a fallback-after-failure).",
+    "image generation UNAVAILABLE: codex not installed. Brand is deliberately schematic-SVG + no photography, so imagery = inline schematic system (build-as-css-svg); manifest lib/images.tsx stays minimal. No image-gen agents.",
+    "node v24.8.0, pnpm 11.6.0. Next 16.2.9, Tailwind 4.3.1, gsap 3.15.0.",
+    "Theme by function: light marketing; dark operator (status, gateway preview, playground panel). No global toggle.",
+    "Fonts: Archivo (display/UI), Source Serif 4 (docs/blog body), JetBrains Mono (code/data only). Light: paper #F4F1EA, ink #1B2A33, ochre CTA #C0532B. Motion: ease-relay cubic-bezier(0.2,0,0,1), ease-needle.",
+    "Phase 9 follow-up: scrub literal em dashes from 4 briefs' connective prose (playground/blog/docs/status) for tidiness; shipped product already clean.",
+    "Signature element = Playground failover-band reroute + getLogs backfill walker (GSAP, code/SVG, not a photo); markup pre-specced with named SVG ids + data-motion wrappers in briefs/playground.md."
+  ],
+  "phases": {
+    "1":   { "name": "brief",             "status": "completed" },
+    "2":   { "name": "discovery",         "status": "completed" },
+    "3":   { "name": "scaffold-boot",     "status": "completed" },
+    "3.5": { "name": "imagery",           "status": "completed" },
+    "3.6": { "name": "motion-plan",       "status": "completed" },
+    "3.7": { "name": "scaffold-finalize", "status": "completed" },
+    "4":   { "name": "build",             "status": "completed" },
+    "4.5": { "name": "motion-implement",  "status": "completed" },
+    "5":   { "name": "consolidate",       "status": "completed" },
+    "6":   { "name": "evaluate",          "status": "completed" },
+    "7":   { "name": "refine",            "status": "completed" },
+    "8":   { "name": "health-qa",         "status": "completed" },
+    "9":   { "name": "content-sweep",     "status": "completed" },
+    "10":  { "name": "verify-handoff",    "status": "completed" }
+  },
+  "pages": [
+    { "name": "home",       "route": "/",          "status": "pending", "theme": "light", "note": "the pitch: failure story, failover band, three adoption paths" },
+    { "name": "library",    "route": "/library",   "status": "pending", "theme": "light", "note": "OSS product page: 4 capabilities, 3-line install, SDKs, GitHub proof, playground entries" },
+    { "name": "playground", "route": "/playground","status": "pending", "theme": "light+dark-panel", "note": "SIGNATURE: Failover Simulator + getLogs Backfill Walker, deterministic live demos" },
+    { "name": "gateway",    "route": "/gateway",   "status": "pending", "theme": "light+dark-preview", "note": "hosted SaaS page: managed endpoint, dashboard preview, $5/M pricing" },
+    { "name": "status",     "route": "/status",    "status": "pending", "theme": "dark", "note": "dark operator console: per-provider health, uptime 24h/7d/90d, p50/p99, RPS, 429-rate, incidents" },
+    { "name": "pricing",    "route": "/pricing",   "status": "pending", "theme": "light", "note": "3 service tiers + gateway $5/M + provider cost-comparison table + spend calculator" },
+    { "name": "docs",       "route": "/docs",      "status": "pending", "theme": "light", "note": "left-nav docs: 5 full (index/quickstart/ethers/getlogs/self-host) + 3 stubs (viem/web3py/reference)" },
+    { "name": "blog",       "route": "/blog",      "status": "pending", "theme": "light", "note": "index (10 posts) + 3 full posts (Blast/getLogs/highest-block); rest graceful stubs" },
+    { "name": "about",      "route": "/about",     "status": "pending", "theme": "light", "note": "studio + 4 founders (monogram tiles, no photos) + on-call origin + OSS-vs-paid explainer" },
+    { "name": "contact",    "route": "/contact",   "status": "pending", "theme": "light", "note": "scoped engagement intake: 4-step form, disabled-Next real-disabled, server action -> adapter" }
+  ],
+  "pointers": {
+    "brief": "BRIEF.md",
+    "product": "PRODUCT.md",
+    "design": "DESIGN.md",
+    "designJson": ".impeccable/design.json",
+    "shapeBriefs": "briefs/",
+    "clientDecisions": ".portfolio-factory/client-decisions.md",
+    "log": ".portfolio-factory/log.md",
+    "imageryPlan": ".portfolio-factory/imagery-plan.md",
+    "motionPlan": ".portfolio-factory/motion-plan.md",
+    "fixPlan": ".portfolio-factory/fix-plan.md"
+  },
+  "reports": {},
+  "deferred": [
+    "Phase 9: scrub em dashes from 4 briefs' connective prose + 12 code-comment '--' hits (dialog/section/container/data.ts); shipped UI clean",
+    "Phase 8: Base UI nativeButton console warning on /,/library,/gateway (non-fatal a11y)",
+    "Phase 7: shared .chip-select default selected-label 4.21:1 on paper-1 -> raise to >=4.5 + drop per-page local overrides (contact/blog)",
+    "Phase 7 nits (Client): hero/playground schematic node-label tightness at 375; gateway inner dashboard table density at 375 (consider card reflow)",
+    "Phase 9: dRPC seed date 'as of 2026-06' vs canon 'Jun 2 2025' reconcile",
+    "Doc: mirror the dark-surface --color-brick override (oklch 70% 0.140 45, 5.49:1 on panel) into .impeccable/design.json + DESIGN.md dark section (runtime fix already in globals.css)"
+  ]
+}

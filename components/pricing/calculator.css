@@ -1,0 +1,58 @@
+/* components/pricing/calculator.css
+   Scoped styling for the spend-calculator coarse sliders. Owned by the pricing
+   surface; kept out of the shared globals.css. Token-bound to DESIGN.md and
+   reduced-motion-safe (no animation here, just a stamped equipment slider).
+   The numeric field is the primary, keyboard-first control; the slider is a
+   coarse companion for quick exploration. */
+
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px; /* preserve the 44px hit target even though the visual track is thin */
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Track: a 2px ruled rail in the warm-paper idiom */
+.calc-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-rule);
+  border-radius: 0;
+}
+.calc-slider::-moz-range-track {
+  height: 2px;
+  background: var(--color-rule);
+  border-radius: 0;
+}
+
+/* Thumb: a near-square stamped ochre handle (2px radius, not a pill) */
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -8px; /* center on the 2px track */
+  background: var(--color-brick);
+  border: none;
+  border-radius: 2px;
+}
+.calc-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  background: var(--color-brick);
+  border: none;
+  border-radius: 2px;
+}
+
+.calc-slider:focus-visible {
+  outline: none;
+}
+.calc-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+}
+.calc-slider:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+}
